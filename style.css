@@ -16,3 +16,5 @@ fieldset.stepper{border:0;padding:0;margin:0;min-inline-size:0}
 .training .stage-count{font-size:clamp(48px,min(25vw,25dvh),145px);line-height:1.05}
 .training .controls button{min-width:0}
 @media (max-height:570px){.training>.clock{font-size:30px}.training .direction-name{font-size:28px}.training{gap:4px}.training .controls button{padding:8px;min-height:44px}}
+/* V6.8 */
+.random-directions button[data-weight="2"]{background:#7c2938;border-color:#fb7185}.random-directions button[data-weight="3"]{background:#b91c1c;border-color:#fb7185}.random-directions button small{color:inherit;font-weight:600}.panel>.stepper+label{margin-top:12px}.panel>.line+.stepper{margin-top:9px}
