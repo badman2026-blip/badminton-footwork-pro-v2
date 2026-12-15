@@ -1,4 +1,4 @@
-const CACHE='bfp-v6.7.2-mix-20261215-1';
+const CACHE='bfp-v6.7.3-mix-20261215-1';
 const CORE=['./','./index.html','./style.css','./app.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'];
 const CUES=['front_left','front','front_right','left','right','back_left','back','back_right','three','two','one','ready','start','rest','pause','resume','end','finish'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -7,7 +7,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!r.ok)throw Error('voice manifest missing');let m=await r.clone().json();
  if(!['mp3','wav'].includes(m.format))throw Error('invalid voice format');
  await c.put('./voice/manifest.json',r);
- await c.addAll(['metan','mesuo','ritsu'].flatMap(id=>CUES.map(key=>`./voice/${id}/${key}.${m.format}`)));
+ await c.addAll(['tsumugi','mesuo','ritsu'].flatMap(id=>CUES.map(key=>`./voice/${id}/${key}.${m.format}`)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bfp-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
