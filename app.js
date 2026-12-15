@@ -1,11 +1,11 @@
 'use strict';
-const APP_VERSION='V6.7.1';
+const APP_VERSION='V6.7.2';
 const VOICES={metan:'四国めたん',mesuo:'剣崎雌雄',ritsu:'波音リツ'};
 const CUES={'左前':'front_left','前':'front','右前':'front_right','左':'left','右':'right','左後ろ':'back_left','後ろ':'back','右後ろ':'back_right','3':'three','2':'two','1':'one','準備':'ready','スタート':'start','休憩':'rest','一時停止':'pause','再開':'resume','終了':'end','練習終了。お疲れさまでした。':'finish'};
 const DIR=['左前','前','右前','左','右','左後ろ','後ろ','右後ろ'];
 const ANGLE=[-45,0,45,-90,90,-135,180,135];
 const MODES={random:'ランダムフットワーク',pattern:'自由パターン',interval:'インターバルのみ'};
-const DEFAULT=Object.freeze({type:'time',work:30,rest:20,prep:10,sets:3,reps:20,speed:1.5,repeat:1,allowSame:false,customWork:45,customRest:45,customPrep:45,workCustom:false,restCustom:false,prepCustom:false,randomDirs:[0,1,2,3,4,5,6,7]});
+const DEFAULT=Object.freeze({type:'time',work:20,rest:10,prep:5,sets:3,reps:10,speed:2.5,repeat:1,allowSame:false,customWork:45,customRest:45,customPrep:45,workCustom:false,restCustom:false,prepCustom:false,randomDirs:[0,1,2,3,4,5,6,7]});
 const AUDIO_DEFAULT=Object.freeze({on:true,volume:100,rate:1.2,voiceId:'metan',mix:false,schema:2});
 const KEY='bfp-v4';const $=id=>document.getElementById(id);const root=$('app');
 const copy=o=>JSON.parse(JSON.stringify(o));
@@ -13,7 +13,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const clamp=(n,a,b,f=a)=>Number.isFinite(Number(n))?Math.max(a,Math.min(b,Number(n))):f;
 const PRESETS={work:[20,30,40,60],rest:[10,20,30],prep:[3,5,10,15,30]};
 const customKey=k=>'custom'+k[0].toUpperCase()+k.slice(1);
-function cleanSettings(s){const raw=s||{};s={...DEFAULT,...raw};for(const [k,a,b] of [['work',1,3600],['rest',0,3600],['prep',0,300],['sets',1,10],['reps',1,999],['repeat',1,10],['customWork',1,3600],['customRest',0,3600],['customPrep',0,300]])s[k]=Math.round(clamp(s[k],a,b,DEFAULT[k]));s.speed=Math.round(clamp(s.speed,.5,5,1.5)*10)/10;s.type=s.type==='count'?'count':'time';s.allowSame=s.allowSame===true;for(const k of Object.keys(PRESETS)){const flag=k+'Custom',ck=customKey(k);s[flag]=typeof raw[flag]==='boolean'?raw[flag]:!PRESETS[k].includes(s[k]);if(s[flag]){if(!Object.prototype.hasOwnProperty.call(raw,flag))s[ck]=s[k];s[k]=s[ck]}else if(!PRESETS[k].includes(s[k]))s[k]=DEFAULT[k]}let dirs=Array.isArray(s.randomDirs)?[...new Set(s.randomDirs.filter(d=>Number.isInteger(d)&&d>=0&&d<8))]:[];s.randomDirs=dirs.length?dirs:copy(DEFAULT.randomDirs);return s}
+function cleanSettings(s){const raw=s||{};s={...DEFAULT,...raw};for(const [k,a,b] of [['work',1,3600],['rest',0,3600],['prep',0,300],['sets',1,10],['reps',1,999],['repeat',1,10],['customWork',1,3600],['customRest',0,3600],['customPrep',0,300]])s[k]=Math.round(clamp(s[k],a,b,DEFAULT[k]));s.speed=Math.round(clamp(s.speed,.5,5,DEFAULT.speed)*10)/10;s.type=s.type==='count'?'count':'time';s.allowSame=s.allowSame===true;for(const k of Object.keys(PRESETS)){const flag=k+'Custom',ck=customKey(k);s[flag]=typeof raw[flag]==='boolean'?raw[flag]:!PRESETS[k].includes(s[k]);if(s[flag]){if(!Object.prototype.hasOwnProperty.call(raw,flag))s[ck]=s[k];s[k]=s[ck]}else if(!PRESETS[k].includes(s[k]))s[k]=DEFAULT[k]}let dirs=Array.isArray(s.randomDirs)?[...new Set(s.randomDirs.filter(d=>Number.isInteger(d)&&d>=0&&d<8))]:[];s.randomDirs=dirs.length?dirs:copy(DEFAULT.randomDirs);return s}
 function load(){let v={};try{v=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{};let modes={};for(const m of Object.keys(MODES))modes[m]=cleanSettings(v.modes?.[m]);let patterns=Array.isArray(v.patterns)?v.patterns.filter(p=>p&&typeof p.id==='string'&&Array.isArray(p.dirs)).map(p=>({id:p.id,name:String(p.name||'パターン').slice(0,60),dirs:p.dirs.filter(d=>Number.isInteger(d)&&d>=0&&d<8).slice(0,20)})).filter(p=>p.dirs.length):[];return{screen:{keepAwake:v.screen?.keepAwake!==false},modes,patterns,selected:patterns.some(p=>p.id===v.selected)?v.selected:patterns[0]?.id||'',audio:{on:v.audio?.on!==false,volume:clamp(v.audio?.volume??100,0,100,100),rate:v.audio?.schema===2?Math.round(clamp(v.audio?.rate??AUDIO_DEFAULT.rate,0.8,2,AUDIO_DEFAULT.rate)*10)/10:AUDIO_DEFAULT.rate,voiceId:Object.hasOwn(VOICES,v.audio?.voiceId)?v.audio.voiceId:'metan',mix:v.audio?.mix===true,schema:2}}}
 let data=load(),mode='random',edit=null,session=null,frame=0,wake=null,wakePending=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{alert('端末に設定を保存できませんでした。プライベートブラウズ等をご確認ください。')}}
