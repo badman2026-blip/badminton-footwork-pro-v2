@@ -42,3 +42,11 @@ fieldset.stepper{border:0;padding:0;margin:0;min-inline-size:0}
 .home-footer{flex:none;margin:0;font-size:11px;line-height:1.25}.home-screen button:focus-visible{outline:2px solid white;outline-offset:2px}
 @media(max-height:620px){.home-screen{--home-gap:5px;padding:6px 0}.home-header{gap:3px}.home-logo{width:26px;height:26px}.home-header h1{font-size:22px}.home-main-menus{grid-template-rows:repeat(4,minmax(50px,1fr))}.home-card.menu{min-height:50px;padding:5px 10px}.home-card small{margin-top:2px}.home-tools{gap:5px}.home-tool.wide{min-height:44px;padding:5px 10px}.home-footer{font-size:10px}}
 /* On unusually short or landscape screens, allow scrolling rather than clip controls. */
+
+/* V6.9.3 member access screen */
+#app:has(> .access-screen){padding:12px 16px;min-height:0}
+.access-screen{min-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:420px;margin:auto}
+.access-panel{text-align:center;margin:0;padding:22px 18px}.access-panel h2{margin:10px 0 20px}.access-lock{width:44px;height:44px;color:var(--red)}
+.access-panel input{display:block;width:100%;min-height:52px;padding:10px;background:#111722;color:#fff;border:1px solid #485365;border-radius:10px;font-size:24px;text-align:center;letter-spacing:.3em}.access-panel #accessStatus{min-height:1.5em;margin:7px 0 0;color:#ffb2b8}.access-panel .wide{margin-top:6px}.access-panel>p{margin:12px 0 0}
+
+.access-password-row{display:flex;align-items:stretch;gap:8px}.access-panel .access-password-row input{flex:1;min-width:0;min-height:52px;font-size:18px;text-align:left;letter-spacing:normal}.access-password-row button{flex:0 0 auto;min-width:64px;padding:8px;font-size:14px}.access-panel #accessHint{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
