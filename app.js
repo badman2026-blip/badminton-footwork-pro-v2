@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION='V6.9';
+const APP_VERSION='V6.9.1';
 const SPLIT_SOUNDS={beep:'電子ビープ音（強調版）',whistle:'ホイッスル音',hit:'打球音風',click:'クリック音'};
 const VOICES={tsumugi:'春日部つむぎ',mesuo:'剣崎雌雄',ritsu:'波音リツ'};
 const CUES={'左前':'front_left','前':'front','右前':'front_right','左':'left','右':'right','左後ろ':'back_left','後ろ':'back','右後ろ':'back_right','3':'three','2':'two','1':'one','準備':'ready','スタート':'start','休憩':'rest','一時停止':'pause','再開':'resume','終了':'end','練習終了。お疲れさまでした。':'finish'};
@@ -21,7 +21,18 @@ function load(){let v={};try{v=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}c
 let data=load(),mode='random',edit=null,session=null,frame=0,wake=null,wakePending=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{alert('端末に設定を保存できませんでした。プライベートブラウズ等をご確認ください。')}}
 function header(title,back='home'){return `<div class="header"><button data-action="${back}">‹ 戻る</button><h2>${title}</h2></div>`}
-function showHome(){root.innerHTML=`<div class="center"><div class="logo">➤</div><h1>BADMINTON<br>FOOTWORK PRO</h1><p class="sub">バドミントン競技者向けトレーニング</p><p class="notice center" style="margin:4px 0 12px"><strong>Version ${APP_VERSION}</strong></p></div>${Object.entries(MODES).map(([m,t],i)=>`<button class="menu ${m==='knock'?'knock-menu':''}" data-action="mode" data-value="${m}">${t}<small>${['8方向をランダムに指示','登録した順番で繰り返し練習','方向指示なしの時間トレーニング','ノッカー用反転矢印・球数制／時間制'][i]}</small></button>`).join('')}<button class="wide" data-action="menus">保存済み練習メニュー</button><button class="wide" data-action="patterns">保存パターン一覧・編集</button><button class="wide" data-action="audio">音声・画面設定</button><p class="notice center">設定はこの端末に自動保存されます。</p>`}
+const HOME_ICONS={
+ random:'<path d="M3 7h3c5 0 7 10 12 10h3M17 13l4 4-4 4M3 17h3c2 0 3-2 4-4M14 9c1-1 2-2 4-2h3M17 3l4 4-4 4"/>',
+ pattern:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h3"/>',
+ interval:'<circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2M18 6l2-2M12 9v4l3 2"/>',
+ knock:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ menus:'<path d="M6 4h12a1 1 0 0 1 1 1v16l-7-5-7 5V5a1 1 0 0 1 1-1Z"/>',
+ patterns:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
+ audio:'<circle cx="12" cy="12" r="3"/><path d="m10 2-.6 2.6-2 .9L5 4l-3 3 1.5 2.4-.9 2L0 12l2.6.6.9 2L2 17l3 3 2.4-1.5 2 .9L10 22h4l.6-2.6 2-.9L19 20l3-3-1.5-2.4.9-2L24 12l-2.6-.6-.9-2L22 7l-3-3-2.4 1.5-2-.9L14 2Z" transform="translate(2 2) scale(.8333)"/>',
+ chevron:'<path d="m9 6 6 6-6 6"/>'
+};
+function homeIcon(id,cls='home-icon'){return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${HOME_ICONS[id]}</svg>`}
+function showHome(){root.innerHTML=`<section class="home-screen"><header class="home-header center"><svg class="home-logo" viewBox="0 0 60 60" aria-hidden="true"><path d="M7 5 L57 30 L7 55 L21 30 Z" fill="currentColor"/></svg><h1>BADMINTON<br><span>FOOTWORK PRO</span></h1><p class="sub">バドミントン競技者向けトレーニング</p><p class="home-version notice"><strong>Version ${APP_VERSION}</strong></p></header><nav class="home-main-menus" aria-label="練習モード">${Object.entries(MODES).map(([m,t],i)=>`<button class="menu home-card home-${m}" data-action="mode" data-value="${m}">${homeIcon(m)}<span class="home-copy"><span class="home-title">${t}</span><small>${['8方向をランダムに指示','登録した順番で繰り返し練習','方向指示なしの時間トレーニング','ノッカー用反転矢印・球数制／時間制'][i]}</small></span>${homeIcon('chevron','home-chevron')}</button>`).join('')}</nav><nav class="home-tools" aria-label="保存・設定">${[['menus','保存済み練習メニュー'],['patterns','保存パターン一覧・編集'],['audio','音声・画面設定']].map(([a,t])=>`<button class="wide home-tool" data-action="${a}">${homeIcon(a)}<span>${t}</span>${homeIcon('chevron','home-chevron')}</button>`).join('')}</nav><p class="notice center home-footer">設定はこの端末に自動保存されます。</p></section>`}
 function choices(k,arr,current){return `<div class="choices">${arr.map(([v,t])=>`<button data-action="choice" data-key="${k}" data-value="${v}" class="${String(v)===String(current)?'selected':''}">${t}</button>`).join('')}</div>`}
 const STEP_BOUNDS={customWork:[1,3600,5],customRest:[0,3600,5],customPrep:[0,300,5],sets:[1,50,1],reps:[1,999,1],speed:[0.5,5,0.1],minSpeed:[.5,5,.1],maxSpeed:[.5,5,.1],splitLead:[0,.5,.1],buildStep:[.1,1,.1]};
 function stepper(k,value,disabled=false){let [min,max,step]=STEP_BOUNDS[k];return `<fieldset class="stepper" ${disabled?'disabled':''}><button data-action="step" data-key="${k}" data-value="-1" aria-label="減らす">−</button><input id="${k}" data-setting="${k}" type="number" inputmode="${step===0.1?'decimal':'numeric'}" min="${min}" max="${max}" step="${step===5?1:step}" value="${step===0.1?Number(value).toFixed(1):value}" aria-label="設定値"><button data-action="step" data-key="${k}" data-value="1" aria-label="増やす">＋</button></fieldset>`}

@@ -1,4 +1,4 @@
-const CACHE='bfp-v6.9-knock-20261216-1';
+const CACHE='bfp-v6.9.1-home-20261216-1';
 const CORE=['./','./index.html','./style.css','./app.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'];
 const CUES=['front_left','front','front_right','left','right','back_left','back','back_right','three','two','one','ready','start','rest','pause','resume','end','finish'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
