@@ -1,4 +1,4 @@
-const CACHE='bfp-v6.9.3-access-92d0222103bf';
+const CACHE='bfp-v6.9.4-access-92d0222103bf';
 const CORE=['./','./index.html','./style.css','./app.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'];
 const CUES=['front_left','front','front_right','left','right','back_left','back','back_right','three','two','one','ready','start','rest','pause','resume','end','finish'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
