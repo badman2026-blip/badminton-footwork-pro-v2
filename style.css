@@ -70,3 +70,60 @@ body:has(.interval-training){background:#09111c;min-height:0}
 .it-summary{display:grid;grid-template-columns:1fr 1fr;align-items:center;border:1px solid #43586b;border-radius:13px;padding:clamp(5px,1.2dvh,12px) 4px;background:#192837}.it-summary>div{display:flex;flex-direction:column;gap:2px;min-width:0}.it-summary>div+div{border-left:1px solid #75879a}.it-summary span{font-size:clamp(11px,3.7vw,18px);font-weight:800;color:#c8d3df}.it-summary strong{font-size:clamp(22px,min(8.6vw,6.5dvh),44px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
 .interval-training .it-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.interval-training .it-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:clamp(60px,15dvh,125px);padding:5px;border-radius:16px;border:1px solid #32bd55;background:linear-gradient(#069629,#07631d);font-size:clamp(17px,min(5.8vw,4.2dvh),29px);line-height:1.1;font-weight:900}.interval-training .it-controls .it-stop{border-color:#ff6271;background:linear-gradient(#f52a3f,#b30c25)}.it-controls svg{width:clamp(20px,5.6dvh,42px);height:clamp(20px,5.6dvh,42px);fill:currentColor}.interval-training button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-height:500px){.interval-training{min-height:340px}.it-header{gap:1px}.it-brand{flex-direction:row}.it-brand svg{width:18px;height:18px}.it-back{width:36px;min-height:36px}.it-panel{gap:5px}.it-clock{max-height:32dvh}.interval-training .it-controls button{min-height:50px;flex-direction:row}.it-controls svg{width:20px;height:20px}}
+
+/* V6.9.6: selectable half-court view, scoped to the new display mode. */
+.display-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.display-options button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:9px;background:#252d3a}.display-options button.selected{background:#9f2033;border-color:#f23848}.display-options small{font-size:11px;color:#e0e5ed}.display-preview{display:block;width:100%;height:clamp(76px,16dvh,124px)}
+#app:has(> .court-training){padding:8px 12px;max-width:600px}
+.court-training{gap:clamp(4px,1.1dvh,10px);--court-accent:#60c46b;min-height:0}.court-training[data-phase="prep"]{--court-accent:#fbbf24}.court-training[data-phase="rest"]{--court-accent:#52b5ff}.court-training[data-paused="true"]{--court-accent:#aeb8c9}
+.court-title{flex:none;margin:0;font-size:clamp(19px,min(5.9vw,4dvh),30px);line-height:1.15;letter-spacing:0}.court-status{display:flex;justify-content:space-between;align-items:center;gap:5px;font-weight:900;flex:none;font-size:clamp(13px,4vw,21px)}.court-status #phaseText{font-size:clamp(10px,3vw,15px);color:#b8c4d4}.court-status .clock{font-size:clamp(21px,min(7vw,5dvh),42px);white-space:nowrap}.court-bar.bar{height:clamp(12px,2.5dvh,22px);background:#43515f;border-radius:999px}.court-bar #progress{background:var(--court-accent);border-radius:999px}.court-training .court-stage{flex:1 1 0;display:flex;min-height:0;gap:clamp(3px,1dvh,8px)}.court-map{display:block;flex:1 1 0;min-height:0;min-width:0;width:100%;height:100%;max-width:100%;overflow:hidden}.court-training .direction-name{font-size:clamp(30px,min(12vw,8dvh),65px);flex:none}.court-training #detail{font-size:clamp(10px,3vw,14px);line-height:1.15}.court-training #detail:empty{display:none}.court-training .court-controls button{min-height:clamp(44px,8dvh,70px);font-size:clamp(16px,4.7vw,24px);background:#26743b;border-color:#3f9453}.court-training .court-controls button+button{background:#b92534;border-color:#e74956}.court-training .next-knock{flex:none}.court-training button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-height:420px){.court-training{min-height:320px}.court-training .court-controls button{min-height:44px}.court-title{font-size:17px}.court-training .direction-name{font-size:25px}.court-training .court-bar{height:10px}}
+
+/* V6.9.7 — landscape-only layout. Portrait rules above remain unchanged. */
+@media (orientation: landscape) {
+  body:has(#app > .direction-training),body:has(#app > .interval-training){min-height:0}
+  #app:has(> .direction-training),#app:has(> .interval-training){width:100%;max-width:1100px;padding:6px 10px;min-height:0}
+  .direction-training,.interval-training{
+    height:calc(100vh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    min-height:240px;gap:5px;align-items:stretch;
+  }
+  .direction-training{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto;grid-template-areas:'status status' 'bar bar' 'visual clock' 'visual label' 'visual detail' 'visual next' 'visual controls';justify-content:stretch}
+  .direction-training.court-training{grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;grid-template-areas:'title title' 'status status' 'bar bar' 'visual label' 'visual detail' 'visual next' 'visual controls'}
+  .direction-training>.status,.direction-training>.court-status{grid-area:status;font-size:clamp(12px,4dvh,20px);line-height:1.15}
+  .direction-training>.court-title{grid-area:title;font-size:clamp(15px,5dvh,26px);margin:0;line-height:1.1}
+  .direction-training>.bar{grid-area:bar;height:clamp(8px,2.8dvh,16px)}
+  .direction-training>.clock{grid-area:clock;align-self:center;font-size:clamp(24px,10dvh,65px)}
+  .direction-training .court-status .clock{font-size:clamp(19px,6dvh,38px)}
+  .direction-training .court-status #phaseText{font-size:clamp(11px,3.6dvh,18px)}
+  .direction-training>.stage{display:contents}
+  .direction-training .stage>.arrow,.direction-training .stage>.court-map{grid-area:visual;align-self:stretch;justify-self:stretch;display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;overflow:hidden}
+  .direction-training .stage>.direction-name,.direction-training .stage>.stage-label{grid-area:label;align-self:center;justify-self:center;font-size:clamp(24px,min(12dvh,9vw),70px);line-height:1.1;margin:0}
+  .direction-training .stage>.stage-count{grid-area:visual;align-self:center;justify-self:center;font-size:clamp(50px,27dvh,180px);line-height:1}
+  .direction-training>.sub{grid-area:detail;font-size:clamp(11px,3.5dvh,16px);line-height:1.15;min-width:0}
+  .direction-training>.sub:empty{display:none}
+  .direction-training>.next-knock{grid-area:next;min-height:30px;padding:2px 6px;gap:5px}
+  .direction-training>.next-knock svg{width:clamp(20px,7dvh,36px);height:clamp(20px,7dvh,36px)}
+  .direction-training>.next-knock strong{font-size:clamp(15px,4.8dvh,25px)}
+  .direction-training>.controls{grid-area:controls;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .direction-training>.controls button{min-height:44px;font-size:clamp(13px,4.4dvh,22px);padding:5px 3px;line-height:1.1}
+  .interval-training{grid-template-rows:auto auto minmax(0,1fr) auto}
+  .interval-training .it-header{flex-direction:row;justify-content:center;gap:8px;min-height:26px;padding:0 40px}
+  .interval-training .it-brand{flex-direction:row;font-size:10px;white-space:nowrap}
+  .interval-training .it-brand svg{width:18px;height:18px}
+  .interval-training .it-header h1{font-size:clamp(16px,5dvh,25px);margin:0}
+  .interval-training .it-back{width:32px;min-height:30px;padding:5px;top:0;left:0}
+  .interval-training .it-status span{font-size:clamp(13px,4.6dvh,22px);padding:4px;line-height:1.1}
+  .interval-training .it-panel{grid-template-columns:minmax(0,1fr) minmax(105px,24%);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:'caption caption' 'progress progress' 'timer summary';gap:5px;padding:6px 8px}
+  .interval-training .it-caption{grid-area:caption;font-size:clamp(11px,3.6dvh,18px);line-height:1.1}
+  .interval-training .it-caption #itRemaining{font-size:clamp(10px,3.3dvh,16px)}
+  .interval-training .it-bar{grid-area:progress;height:clamp(12px,4.5dvh,24px)}
+  .interval-training .it-clock-wrap{grid-area:timer;min-height:0;min-width:0;container-type:size}
+  /* Keep the original portrait SVG stretching, but fit its native ratio in landscape. */
+  .interval-training .it-clock{width:min(100cqw,226.6667cqh);height:min(100cqh,44.1176cqw);max-height:none;max-width:100%;overflow:hidden}
+  .interval-training .it-summary{grid-area:summary;grid-template-columns:1fr;grid-template-rows:1fr 1fr;padding:3px;min-height:0;gap:2px}
+  .interval-training .it-summary>div+div{border-left:0;border-top:1px solid #75879a;padding-top:2px}
+  .interval-training .it-summary span{font-size:clamp(10px,3.5dvh,17px)}
+  .interval-training .it-summary strong{font-size:clamp(17px,6dvh,36px)}
+  .interval-training .it-controls button{min-height:44px;flex-direction:row;font-size:clamp(15px,5dvh,25px);padding:4px;gap:7px}
+  .interval-training .it-controls svg{width:clamp(18px,6dvh,32px);height:clamp(18px,6dvh,32px)}
+}
