@@ -127,3 +127,6 @@ body:has(.interval-training){background:#09111c;min-height:0}
   .interval-training .it-controls button{min-height:44px;flex-direction:row;font-size:clamp(15px,5dvh,25px);padding:4px;gap:7px}
   .interval-training .it-controls svg{width:clamp(18px,6dvh,32px);height:clamp(18px,6dvh,32px)}
 }
+
+/* V6.9.8: neutral home-position cue; same responsive geometry as arrows. */
+.arrow.base-return{filter:drop-shadow(0 0 12px #60b8e52c)}
